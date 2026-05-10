@@ -1,3 +1,20 @@
+> ### ⚠️ Fork notice
+>
+> This repository is an **independent fork** of
+> [RPCS3](https://github.com/RPCS3/rpcs3). It is not affiliated with or
+> endorsed by the upstream project. This fork does not submit pull
+> requests, issues, or discussion posts upstream.
+>
+> - License: GPL-2.0 (inherited from upstream and preserved). See `LICENSE`.
+> - Relationship: see [`FORK_NOTICE.md`](FORK_NOTICE.md).
+> - Architecture exploration brief: see [`jules.md`](jules.md).
+>
+> The text below this notice is the upstream RPCS3 README, preserved intact
+> for attribution. References to "the project", "our forums", "our Discord",
+> or to opening pull requests there point to **upstream**, not this fork.
+
+---
+
 RPCS3
 =====
 
