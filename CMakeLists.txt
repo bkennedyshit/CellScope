@@ -134,10 +134,19 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_RELWITHDEBINFO "${PROJECT_BINARY_DIR}/bin")
 if(BUILD_RPCS3_TESTS)
     enable_testing()
 endif()
-add_compile_definitions(RPCS3_FORK_PROBE_01=1)
+
+# --- Fork probes -------------------------------------------------------------
+# Each vector probe is an opt-in CMake option, default OFF, so Release users
+# pay zero cost. Enable at configure time, e.g. `cmake -DRPCS3_FORK_PROBE_01=ON`.
+option(RPCS3_FORK_PROBE_01 "Enable Vector 01 probe: PINE IPC v2 surface" OFF)
+if(RPCS3_FORK_PROBE_01)
+    add_compile_definitions(RPCS3_FORK_PROBE_01=1)
+endif()
 
 add_subdirectory(rpcs3)
 
 set_directory_properties(PROPERTIES VS_STARTUP_PROJECT rpcs3)
 
-add_subdirectory(tools/pinectl)
+if(RPCS3_FORK_PROBE_01)
+    add_subdirectory(tools/pinectl)
+endif()

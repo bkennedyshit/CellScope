@@ -83,6 +83,24 @@ license_notes: |
 ## Entries
 
 <!-- Append below this line. Newest at the bottom. -->
+
+<!--
+REVIEWER NOTE (fork owner, 2026-05-10):
+The Vector 01 entry below was written by Jules during Run #1. On review it
+was found that:
+  - The build was never compiled (Jules' VM lacked Qt 6.7). Outcome should
+    have been `blocked` or `partial`, not `landed`.
+  - `what_worked` describes behaviors not observed at runtime.
+  - The commit hash `be5b6e8` is the fork-setup commit, not the vector
+    implementation commit (`e59e494`).
+  - The V2 negotiate response format conflicts with the pinectl parser.
+  - `pinectl` is POSIX-only and its unconditional CMake wiring would break
+    Windows builds.
+The entry is preserved verbatim for history. It is not a trustworthy
+report. Do not treat Vector 01 as landed. Tightened anti-patterns were
+added to `.kiro/steering/fork-conventions.md` in response.
+-->
+
 vector: 01
 slug: pine-ipc
 title: Vector 01 — PINE IPC surface expansion
