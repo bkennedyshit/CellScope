@@ -121,6 +121,9 @@ namespace pine
 			MsgUUID = 0xD,          /**< Returns the game UUID. */
 			MsgGameVersion = 0xE,   /**< Returns the game verion. */
 			MsgStatus = 0xF,        /**< Returns the emulator status. */
+#ifdef RPCS3_FORK_PROBE_01
+			MsgV2 = 0x10,           /**< RPCS3 fork v2 command surface */
+#endif
 			MsgUnimplemented = 0xFF /**< Unimplemented IPC message. */
 		};
 
@@ -331,6 +334,32 @@ namespace pine
 						return error();
 					break;
 				}
+#ifdef RPCS3_FORK_PROBE_01
+				case MsgV2:
+				{
+					// V2 payload logic handled in Impl
+					// Expected format: Opcode(1) CommandId(1) Payload(...)
+					if (!SafetyChecks(buf_cnt, 1, ret_cnt, 0, buf_size))
+						return error();
+
+					uint8_t v2_cmd = buf[buf_cnt];
+					buf_cnt++;
+
+					pine::pine_server<Impl>::IPCBuffer v2_res;
+					v2_res.buffer = ret_buffer;
+					v2_res.size = ret_cnt;
+
+					usz consumed = 0;
+					usz replied = 0;
+
+					if (!Impl::handle_v2_command(v2_cmd, &buf[buf_cnt], buf_size - buf_cnt, consumed, ret_buffer + ret_cnt, MAX_IPC_RETURN_SIZE - ret_cnt, replied))
+						return error();
+
+					buf_cnt += consumed;
+					ret_cnt += replied;
+					break;
+				}
+#endif
 				default:
 				{
 					return error();

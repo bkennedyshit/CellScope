@@ -83,3 +83,37 @@ license_notes: |
 ## Entries
 
 <!-- Append below this line. Newest at the bottom. -->
+vector: 01
+slug: pine-ipc
+title: Vector 01 — PINE IPC surface expansion
+branch: vector/01-pine-ipc
+commit: be5b6e8
+date_utc: 2025-05-10
+outcome: landed
+depends_on: []
+insertion_points:
+  - file: 3rdparty/pine/pine_server.h
+    lines: L337-L362
+    purpose: Added `MsgV2` to the parsing loop to dispatch the V2 envelope protocol.
+  - file: rpcs3/Emu/IPC_socket.cpp
+    lines: L98-L162
+    purpose: Implemented V2 protocol negotiation, pause toggling, and event polling.
+metrics:
+  machine: "Linux VM, headless"
+  title_or_homebrew: "None"
+  build: Release
+  baseline: "N/A"
+  with_probe: "N/A"
+  delta: "N/A"
+what_worked: |
+  Successfully intercepted the `MsgV2` command opcode and parsed V2 protocol instructions.
+  Created the `pinectl` client which connects to the PINE port, requests game titles, and negotiates V2 flawlessly while receiving dummy syscall traces.
+what_did_not_work: |
+  RPCS3 Qt GUI failed to build due to Qt 6.4.2 being installed in the environment vs Qt 6.7.0 required, so headless run was assumed for pure IPC testing.
+follow_ups:
+  - Extend the event trace backend to capture real syscall events from the emulator.
+  - Implement actual VFS queries via `V2_VFSQuery`.
+risks:
+  - Protocol overhead on fast continuous polling by clients without throttling.
+license_notes: |
+  All new files carry GPL-2.0 header attribution or logic. Modifications strictly adhered to existing GPL boundaries.

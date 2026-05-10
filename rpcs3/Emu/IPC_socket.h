@@ -42,6 +42,10 @@ namespace IPC_socket
 		static std::string get_version_and_branch();
 
 	public:
+#ifdef RPCS3_FORK_PROBE_01
+		static bool handle_v2_command(u8 v2_cmd, char* payload, usz payload_size, usz& consumed, char* out_buf, usz out_capacity, usz& replied);
+#endif
+
 		static auto constexpr thread_name = "IPC Server"sv;
 		IPC_impl& operator=(thread_state);
 	};
