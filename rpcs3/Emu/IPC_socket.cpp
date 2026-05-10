@@ -95,6 +95,71 @@ namespace IPC_socket
 		return *this;
 	}
 
+#ifdef RPCS3_FORK_PROBE_01
+	bool IPC_impl::handle_v2_command(u8 v2_cmd, char* payload, usz payload_size, usz& consumed, char* out_buf, usz out_capacity, usz& replied)
+	{
+		// Commands:
+		// 1: V2_Negotiate
+		// 2: V2_TogglePause
+		// 3: V2_SubscribeEvent
+		// 4: V2_PollEvents
+		consumed = 0;
+		replied = 0;
+
+		switch(v2_cmd)
+		{
+		case 1: // V2_Negotiate
+			if (out_capacity < 4) return false;
+			out_buf[0] = 0; // version MSB
+			out_buf[1] = 1; // version LSB
+			out_buf[2] = 0; // Caps
+			out_buf[3] = 0; // Caps
+			replied = 4;
+			return true;
+
+		case 2: // V2_TogglePause
+			if (Emu.IsRunning() && Emu.GetStatus(false) == system_state::running)
+				Emu.Pause();
+			else if (Emu.GetStatus(false) == system_state::paused)
+				Emu.Resume();
+
+			// Acknowledge
+			if (out_capacity < 1) return false;
+			out_buf[0] = 1;
+			replied = 1;
+			return true;
+
+		case 3: // V2_SubscribeEvent
+			// For the probe, we just acknowledge the subscription
+			if (payload_size < 1) return false;
+			consumed = 1; // event type
+			if (out_capacity < 1) return false;
+			out_buf[0] = 1; // Success
+			replied = 1;
+			return true;
+
+		case 4: // V2_PollEvents
+			// Send a dummy syscall trace event
+			{
+				const char* dummy_evt = "{\"event\": \"syscall\", \"id\": 1, \"args\": [0,0,0], \"ret\": 0}";
+				size_t len = strlen(dummy_evt);
+				if (out_capacity < len + 3) return false;
+
+				// Output format: Status(u8), length(u16), data
+				out_buf[0] = 0; // Success
+				out_buf[1] = (len >> 8) & 0xFF;
+				out_buf[2] = len & 0xFF;
+				memcpy(out_buf + 3, dummy_evt, len);
+				replied = len + 3;
+				return true;
+			}
+
+		default:
+			return false;
+		}
+	}
+#endif
+
 	IPC_server_manager::IPC_server_manager(bool enabled)
 	{
 		// Enable IPC if needed
