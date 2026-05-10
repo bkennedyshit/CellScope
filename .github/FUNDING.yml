@@ -1,1 +1,8 @@
-patreon: Nekotekina
+# Sponsor button intentionally unset on this fork.
+# Upstream RPCS3 funding (Nekotekina on Patreon) was removed here to avoid
+# misattribution: the Sponsor button on this fork must not route donations
+# to the upstream project without their involvement.
+#
+# If this fork ever accepts sponsorship, replace this file with the fork
+# owner's own entries. See:
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository
